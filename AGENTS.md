@@ -55,7 +55,7 @@ ch02/ … ch12/   ← Korean edition: standalone, chapter-by-chapter scripts
                   Self-contained per chapter (chapters do NOT import from each other)
 
 src/            ← Original English framework: package-style, cross-cutting modules
-                  Entry points expect `src.` prefix (see "Test import gotcha" below)
+                  Entry points expect `src.` prefix (see "Test import path" below)
 ```
 
 The two layouts overlap intentionally for pedagogical reasons. When asked to modify "the customer support agent", clarify which copy: `ch02/simple_customer_support_agent.py` (Korean book), `ch09/agents/customer_support_agent.py` (evaluation harness), or `src/frameworks/langgraph_agents/ecommerce_customer_support/customer_support_agent.py` (original framework).
