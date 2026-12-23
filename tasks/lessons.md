@@ -3,7 +3,7 @@
 <!-- Format: [date] Pattern: <what went wrong> → Rule: <how to prevent it> -->
 <!-- Promoted entries are removed from here; their rules live in WORKFLOW_ORCHESTRATION.md -->
 
-[2026-05-27] Pattern: ai-* family는 default provider 변경 시 단순 치환만으로는 cross-model purpose가 깨질 수 있음 (Gemini CLI deprecation 대응에서 codex+gemini 2-way 분할이 codex 단일로 축소되어 모델 다양성 약화) → Rule: 외부 CLI deprecation 시 대체 CLI 후보의 동등 capability를 `--help` Phase 1으로 사전 확인 후 default 승격을 결정하고, 2-way 분할 구조가 필요한 스킬은 explicit 요청 시 활성되는 alternate provider 분기를 보존할 것 (ai-parallel/ai-review의 amp explicit 분기 패턴 참고).
+[2026-05-27] Pattern: ai-* family는 default provider 변경 시 단순 치환만으로는 cross-model purpose가 깨질 수 있음 (Gemini CLI deprecation 대응에서 codex+gemini 2-way 분할이 codex 단일로 축소되어 모델 다양성 약화) → Rule: 외부 CLI deprecation 시 대체 CLI 후보의 동등 capability를 `--help` Phase 1으로 사전 확인 후 default 승격을 결정하고, 2-way 분할 구조가 필요한 스킬은 explicit 요청 시 활성되는 alternate provider 분기를 보존할 것 (ai-review의 agy explicit 분기 패턴 참고).
 
 [2026-05-29] Pattern: 이 레포에 자동 테스트 게이트(Stop/PostToolUse pytest hook)를 걸면 매 턴 실패함 — 루트 `uv run pytest`가 알려진 import gotcha(`ModuleNotFoundError: common`)로 깨지기 때문 → Rule: 훅 기반 검증 자동화는 ruff(import path 영향 없음)만 사용. 테스트는 수동/명시 실행(`uv run pytest tests/ -q`)으로 유지하고, pytest를 Stop/PostToolUse 게이트로 등록하지 말 것. [2026-06-20 갱신] `common` import gotcha는 루트 `conftest.py`로 해소됨(`26931a4`) → `uv run pytest tests/ -q`는 `OPENAI_API_KEY`(아무 값)가 환경에 있을 때 green(13 passed, 2 skipped) — 없으면 2 failed(AGENTS.md Gotcha 참조). 그래도 규칙은 유지: (a) 경로 없는 bare `uv run pytest`는 여전히 ch07 fine-tuning 테스트를 수집해 깨지고(pytest.ini override gotcha 불변), (b) skip 2건 + LangChain 1.0 마이그레이션 미완 상태라 매-턴 pytest 게이팅은 비권장 — ruff-only 게이트 정책 유지.
 
