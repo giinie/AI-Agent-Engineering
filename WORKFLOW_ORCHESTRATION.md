@@ -59,7 +59,7 @@ config / instruction docs:
 ## External-Engine Implementation Handoff
 
 A gi-forge story file is an **engine-neutral handoff contract**; the
-implementation step is routable per story (Claude / codex / amp) — Claude
+implementation step is routable per story (Claude / codex) — Claude
 decides the route, and **verification and deploy always stay in Claude**.
 Safety-critical constants regardless of route: security-sensitive stories
 (the Skill Policy triggers in `CLAUDE.md`) are never delegated blindly (review
@@ -68,7 +68,7 @@ is MANDATORY there), and **push requires explicit approval every time**.
 Full routing criteria, delegation prompt wording, sandbox traps, and Claude's
 verify-and-close duties: invoke the **`external-engine-handoff` skill**
 (user-scope, `~/.claude/skills/external-engine-handoff/SKILL.md`) BEFORE
-delegating any story to codex/amp.
+delegating any story to codex.
 
 ## Task Execution
 - `tasks/todo.md` holds only § In progress (the current plan) and § Backlog (open
